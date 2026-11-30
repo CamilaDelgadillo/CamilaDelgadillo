@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Horizon – Prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%}
+body{background:#2B1F1B;display:flex;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,ul{margin:0}
+.scroll::-webkit-scrollbar{display:none}.scroll{scrollbar-width:none}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 10px #120c0a,0 30px 80px rgba(0,0,0,.5);position:relative;background:#FBF7F3}
+.screen{display:none!important}.screen.on{display:flex!important}
+.dot span{width:8px;height:8px;border-radius:999px;background:#D9C8BE;display:block;transition:width .2s}.dot.on span{width:24px;background:#C42E4C}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#3A2A24;border:1px solid #DCCBC0}
+.chip.on{background:#2B1F1B;color:#fff;border-color:#2B1F1B}
+.plan{width:100%;text-align:left;font-family:inherit;color:inherit;cursor:pointer;background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;border:2px solid #EFE3DA}
+.plan.sel{border-color:#C42E4C;box-shadow:0 6px 18px rgba(196,46,76,.14)}
+.web{position:fixed;left:18px;top:18px;color:#FDB44D;font-weight:700;font-size:14px}
+@media (max-width:480px){body{display:block;background:#FBF7F3}.phone{width:100vw;height:100vh;height:100dvh;border-radius:0;box-shadow:none}.screen{width:100%!important;height:100%!important}.web{display:none}}
+@media (min-width:481px) and (max-height:880px){.phone{transform:scale(calc(min(1, (100vh - 40px) / 844)));}}
+</style>
+</head>
+<body>
+<a class="web" href="../">← Ver la web</a>
+<div class="phone">
+<div class="screen" id="inicio" style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F3;font-family:'DM Sans',sans-serif;color:#3A2A24;display:flex;flex-direction:column;position:relative;overflow:hidden">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:28px">
+
+  
+  <header style="background:linear-gradient(115deg,#F7953A 0%,#EB5A24 40%,#C9304F 78%,#9E2430 100%);padding:28px 20px 22px;border-radius:0 0 28px 28px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <button aria-label="Menú" style="width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:flex-start;cursor:pointer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+      <div style="display:flex;align-items:center;gap:8px">
+        <svg width="30" height="26" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FFE2BF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 4 L34 17 L18 30" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:22px;color:#fff;letter-spacing:-0.3px">Horizon</span>
+      </div>
+      <button aria-label="Notificaciones" style="width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:flex-end;cursor:pointer;position:relative">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+        <span style="position:absolute;top:9px;right:-1px;width:9px;height:9px;border-radius:50%;background:#FDB44D;border:2px solid #D63856"></span>
+      </button>
+    </div>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;color:#fff;letter-spacing:-0.4px">¡Hola, Valeria!</h1>
+
+    <a href="#club" style="display:flex;align-items:center;gap:12px;background:#3A2A24;border-radius:999px;padding:8px 16px 8px 8px">
+      <span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#FDB44D,#D63856);display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg>
+      </span>
+      <span style="display:flex;flex-direction:column;flex:1">
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:16px;color:#fff">Horizon Club · Socio Fundador</span>
+        <span style="font-size:13px;color:#F5D9C8">1,240 puntos · Ver beneficios</span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </a>
+
+    <div style="background:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+      <span style="width:40px;height:40px;border-radius:12px;background:#FDEDE2;display:flex;align-items:center;justify-content:center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D63856" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+      </span>
+      <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:19px;letter-spacing:0.5px">987 654 321</span>
+        <span style="font-size:13px;color:#7A655C">Horizon Esencial · Postpago · eSIM</span>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C42E4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+    </div>
+  </header>
+
+  
+  <section aria-label="Anuncios" style="padding:20px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div class="ad" data-ad="0">
+      <div style="min-height:208px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(120deg,#3A2A24 0%,#6E2A2E 55%,#A32424 100%);display:flex">
+        <div style="flex:1;padding:18px 0 18px 18px;display:flex;flex-direction:column;gap:8px;position:relative;z-index:2">
+          <span style="align-self:flex-start;background:#FDB44D;color:#3A2A24;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.4px">REFERIDOS</span>
+          <h2 style="font-family:'Outfit',sans-serif;font-size:21px;line-height:1.12;font-weight:700;color:#fff">Invita a un amigo a Horizon y <span style="color:#FDB44D">gánate un mes gratis</span></h2>
+          <p style="font-size:12px;line-height:1.35;color:#F3DCD2">Tu amigo se cambia sin quedarse sin línea.</p>
+          <a href="#" style="margin-top:auto;align-self:flex-start;background:#fff;color:#C42E4C;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;display:flex;align-items:center;gap:6px;min-height:24px">Invitar ahora
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C42E4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+        <div style="width:150px;position:relative">
+          <img src="../img/kv_amigos.jpg" alt="Amigos conectados en casa" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,#6E2A2E 0%,rgba(110,42,46,0) 45%)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="ad" data-ad="1" style="display:none">
+      <div style="min-height:208px;border-radius:22px;overflow:hidden;position:relative;background:#2E4A3A">
+        <img src="../img/rio.jpg" alt="Mujer hablando por celular junto a un río en la selva" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(58,42,36,0.92) 0%,rgba(58,42,36,0.55) 55%,rgba(58,42,36,0) 100%)"></div>
+        <div style="position:relative;padding:18px;display:flex;flex-direction:column;gap:8px;height:100%;box-sizing:border-box;width:250px">
+          <span style="align-self:flex-start;background:#fff;color:#3A2A24;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.4px">INCLUIDO EN TU PLAN</span>
+          <h2 style="font-family:'Outfit',sans-serif;font-size:22px;line-height:1.1;font-weight:700;color:#fff">Cobertura Total <span style="color:#FDB44D">sin Fronteras</span></h2>
+          <p style="font-size:12px;line-height:1.35;color:#F3E6DE">Mensajería satelital en sierra, selva y carreteras sin señal terrestre.</p>
+          <p style="margin-top:auto;font-size:10px;line-height:1.3;color:#E8D6CC">En celulares compatibles, al aire libre y con vista al cielo.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ad" data-ad="2" style="display:none">
+      <div style="min-height:208px;border-radius:22px;overflow:hidden;position:relative;background:#FFF1E6;display:flex">
+        <div style="flex:1;padding:18px 0 18px 18px;display:flex;flex-direction:column;gap:8px">
+          <span style="align-self:flex-start;background:#3A2A24;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.4px">TRANSPARENCIA</span>
+          <h2 style="font-family: 'Outfit',sans-serif; font-size: 21px; line-height: 1.12; font-weight: 700; color: #3A2A24; width: 170px">Tu precio <span style="color:#C42E4C">no sube</span> en el mes 13</h2>
+          <p style="font-size:12px;line-height:1.35;color:#6B564D">Lo que dice tu plan es lo que recibes. Precio total con IGV.</p>
+          <a href="#planes" style="margin-top:auto;align-self:flex-start;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px">Ver mi plan</a>
+        </div>
+        <div style="width:140px;position:relative">
+          <img src="../img/familia.jpg" alt="Familia sonriendo junto al mar" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%">
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:4px">
+      <button class="dot" data-i="0" aria-label="Anuncio: invita a un amigo" style="width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><span></span></button><button class="dot" data-i="1" aria-label="Anuncio: cobertura satelital" style="width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><span></span></button><button class="dot" data-i="2" aria-label="Anuncio: precio fijo" style="width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center"><span></span></button>
+    </div>
+  </section>
+
+  
+  <section aria-label="Accesos rápidos" style="padding:8px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <a href="#planes" style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F7953A,#D63856);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"></path><path d="M15 8h5v5"></path></svg></span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;line-height:1.2">Mejorar mi plan</span>
+    </a>
+    <a href="#" style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F7953A,#D63856);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M19 8v6M16 11h6"></path></svg></span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;line-height:1.2">Invitar amigos</span>
+    </a>
+    <a href="#" style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F7953A,#D63856);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"></path><path d="M12 7v5l3 2"></path><path d="M17 3l4 4-4 4"></path></svg></span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;line-height:1.2">Horario sin pantalla</span>
+    </a>
+    <a href="#ayuda" style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;align-items:center;gap:12px">
+      <span style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#F7953A,#D63856);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg></span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;line-height:1.2">Ayuda por WhatsApp</span>
+    </a>
+  </section>
+
+  
+  <section aria-label="Mis consumos" style="padding:26px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:700">Mis consumos</h2>
+      <p style="font-size:14px;color:#7A655C">Se renuevan el 18 Dic. · 17 días</p>
+    </div>
+    <div style="background:#fff;border:1px solid #EFE3DA;border-radius:20px;padding:16px;display:flex;align-items:center;gap:16px">
+      <div style="position:relative;width:120px;height:72px;flex-shrink:0">
+        <svg width="120" height="72" viewBox="0 0 120 72" aria-hidden="true">
+          <defs><linearGradient id="gArc" x1="0" x2="1"><stop offset="0" stop-color="#FDB44D"></stop><stop offset="0.5" stop-color="#F56B1F"></stop><stop offset="1" stop-color="#D63856"></stop></linearGradient></defs>
+          <path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="#F3E7DE" stroke-width="10" stroke-linecap="round"></path>
+          <path d="M10 64 A50 50 0 0 1 110 64" fill="none" stroke="url(#gArc)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="78 100"></path>
+        </svg>
+        <div style="position:absolute;left:0;right:0;bottom:2px;text-align:center;font-family:'Outfit',sans-serif;font-weight:700;font-size:20px">31.2 GB</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:17px">Datos 4G / 5G</span>
+        <span style="font-size:13px;color:#7A655C">Te quedan 31.2 GB de 40 GB</span>
+        <span style="font-size:12px;color:#8E2A3C;font-weight:700">Gigas fijos: no bajan con el tiempo</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+      <div style="background:#fff;border:1px solid #EFE3DA;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42E4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">Llamadas y SMS</span>
+        <span style="font-size:13px;color:#7A655C">Ilimitados</span>
+      </div>
+      <div style="background:#fff;border:1px solid #EFE3DA;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C42E4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l6-6 4 4-6 6z"></path><path d="M14 14l6-6"></path><path d="M12 16l4 4"></path><path d="M3 21c0-3 2-5 5-5"></path></svg>
+        <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:16px">Mensajería satelital</span>
+        <span style="font-size:13px;color:#1F7A4A;font-weight:700">Activa</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section aria-label="Tiempo conectado" style="padding:16px 20px 0">
+    <div style="background:#3A2A24;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:12px;font-weight:700;color:#FDB44D;letter-spacing:0.6px">CONEXIÓN CON SENTIDO</span>
+      <p style="font-family:'Outfit',sans-serif;font-size:19px;line-height:1.25;font-weight:600;color:#fff">Esta semana usaste el celular 2 h menos. Ganaste +120 puntos Club.</p>
+      <a href="#club" style="align-self:flex-start;color:#FDB44D;font-weight:700;font-size:14px;display:flex;align-items:center;gap:6px;min-height:32px">Canjear mis puntos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FDB44D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+    </div>
+  </section>
+
+  
+</div>
+  <nav aria-label="Navegación principal" style="flex-shrink:0;position:relative;z-index:5;background:#fff;border-top:1px solid #EFE3DA;height:84px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px">
+    <a href="#inicio" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#C42E4C;font-size:12px;font-weight:700">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#C42E4C" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+    <a href="#planes" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>Planes</a>
+    <a href="#club" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#3A2A24;font-size:12px;font-weight:700;margin-top:-30px">
+      <span style="width:58px;height:58px;border-radius:50%;background:#3A2A24;border:4px solid #FBF7F3;display:flex;align-items:center;justify-content:center">
+        <svg width="28" height="24" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FDB44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 4 L34 17 L18 30" fill="none" stroke="#F56B1F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </span>Club</a>
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6"></path></svg>Recibo</a>
+    <a href="#ayuda" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"></path><path d="M12 17h.01"></path></svg>Ayuda</a>
+  </nav>
+</div>
+<div class="screen" id="club" style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F3;font-family:'DM Sans',sans-serif;color:#3A2A24;display:flex;flex-direction:column;overflow:hidden">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:28px">
+
+  <header style="background:#2B1F1B;padding:20px 20px 0;border-radius:0 0 32px 32px;display:flex;flex-direction:column;align-items:center;position:relative;height:150px;box-sizing:border-box">
+    <div style="width:100%;display:flex;align-items:center;justify-content:space-between">
+      <a href="#inicio" aria-label="Volver al inicio" style="width:44px;height:44px;display:flex;align-items:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <h1 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:600;color:#fff">Horizon Club</h1>
+      <span style="width:44px"></span>
+    </div>
+    <div style="position:absolute;bottom:-52px;width:104px;height:104px;border-radius:50%;background:linear-gradient(135deg,#FDB44D,#F56B1F 45%,#D63856 80%,#A32424);padding:5px;box-sizing:border-box;border:5px solid #FBF7F3">
+      <div style="width:100%;height:100%;border-radius:50%;background:#2B1F1B;display:flex;align-items:center;justify-content:center">
+        <svg width="46" height="40" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FDB44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4 L34 17 L18 30" fill="none" stroke="#F56B1F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <section style="padding:68px 20px 0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+    <p style="font-size:16px;font-weight:700;letter-spacing:0.4px">¡HOLA, VALERIA!</p>
+    <h2 style="font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.3px">Eres nivel <span style="color:#C42E4C">Rumbo</span></h2>
+    <div style="display:flex;align-items:center;margin-top:12px;width:280px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:60px">
+        <span style="width:26px;height:26px;border-radius:50%;background:#FDB44D;border:4px solid #fff;box-shadow:0 0 0 2px #FDB44D"></span>
+        <span style="font-size:12px;color:#6B564D">Despegue</span>
+      </div>
+      <span style="flex:1;height:3px;background:linear-gradient(90deg,#FDB44D,#F56B1F);margin-bottom:22px"></span>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:60px">
+        <span style="width:34px;height:34px;border-radius:50%;background:#E2541A;border:4px solid #fff;box-shadow:0 0 0 3px #E2541A"></span>
+        <span style="font-size:12px;font-weight:700;color:#3A2A24">Rumbo</span>
+      </div>
+      <span style="flex:1;height:3px;background:#E6D8CF;margin-bottom:22px"></span>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;width:60px">
+        <span style="width:26px;height:26px;border-radius:50%;background:#E6D8CF;border:4px solid #fff;box-shadow:0 0 0 2px #CDB9AD"></span>
+        <span style="font-size:12px;color:#6B564D">Horizonte</span>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#6B564D;margin-top:6px">Subes de nivel por tu tiempo con Horizon, no por cuánto consumes.</p>
+    <a href="#" style="color:#C42E4C;font-weight:700;font-size:15px;text-decoration:underline;min-height:32px;display:flex;align-items:center">¿Cómo subo de nivel?</a>
+  </section>
+
+  <section style="padding:14px 20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    <div style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:12px;color:#6B564D">Mis puntos</span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:26px">1,240</span>
+      <span style="font-size:12px;color:#8E2A3C;font-weight:700">+120 esta semana</span>
+    </div>
+    <div style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:2px">
+      <span style="font-size:12px;color:#6B564D">Aniversario de línea</span>
+      <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:26px">5 meses</span>
+      <span style="font-size:12px;color:#8E2A3C;font-weight:700">Al año: +10 GB de regalo</span>
+    </div>
+  </section>
+
+  <section style="padding:14px 20px 0">
+    <div style="border-radius:20px;padding:18px;background:linear-gradient(115deg,#F7953A 0%,#E2541A 40%,#C42E4C 78%,#9E2430 100%);display:flex;flex-direction:column;gap:8px">
+      <span style="align-self:flex-start;background:#2B1F1B;color:#FDB44D;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.5px">SOLO EN EL LANZAMIENTO</span>
+      <h3 style="font-family:'Outfit',sans-serif;font-size:21px;line-height:1.15;font-weight:700;color:#fff">Beneficio Socio Fundador</h3>
+      <p style="font-size:14px;line-height:1.4;color:#fff">Por unirte en el lanzamiento: tu precio se mantiene fijo y recibes 5 GB extra cada mes durante tu primer año.</p>
+    </div>
+  </section>
+
+  <section style="padding:22px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:700">Tus beneficios</h2>
+    <div role="group" aria-label="Filtrar beneficios" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="chip on" data-cat="todos">Todos</button><button class="chip" data-cat="viajes">Viajes</button><button class="chip" data-cat="pantalla">Sin pantalla</button><button class="chip" data-cat="exp">Experiencias</button><button class="chip" data-cat="familia">Familia</button>
+    </div>
+    
+      <a href="#" data-cat="viajes" class="ben" style="background:#2B1F1B;border-radius:22px;padding:10px;display:flex;align-items:center;gap:14px">
+        <img src="../img/machu.jpg" alt="Pareja tomándose una selfie frente a Machu Picchu" style="width:104px;height:104px;border-radius:16px;object-fit:cover;object-position:50% 40%;flex-shrink:0">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0">
+          <span style="align-self:flex-start;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px">Hasta 40%</span>
+          <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;line-height:1.15;color:#fff">Viajes y rutas por el Perú</span>
+          <span style="font-size:13px;line-height:1.3;color:#E3D3CA">Buses interprovinciales, hospedajes y tours.</span>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    
+      <a href="#" data-cat="pantalla" class="ben" style="background:#2B1F1B;border-radius:22px;padding:10px;display:flex;align-items:center;gap:14px">
+        <img src="../img/rio.jpg" alt="Mujer sonriendo junto a un río en la selva" style="width:104px;height:104px;border-radius:16px;object-fit:cover;object-position:70% 40%;flex-shrink:0">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0">
+          <span style="align-self:flex-start;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px">Gana puntos</span>
+          <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;line-height:1.15;color:#fff">Momentos sin pantalla</span>
+          <span style="font-size:13px;line-height:1.3;color:#E3D3CA">Activa tu horario sin pantalla y canjea talleres y aventuras.</span>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    
+      <a href="#" data-cat="exp" class="ben" style="background:#2B1F1B;border-radius:22px;padding:10px;display:flex;align-items:center;gap:14px">
+        <img src="../img/kv_amigos.jpg" alt="Amigos conversando en un sofá" style="width:104px;height:104px;border-radius:16px;object-fit:cover;object-position:30% 30%;flex-shrink:0">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0">
+          <span style="align-self:flex-start;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px">Preventa</span>
+          <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;line-height:1.15;color:#fff">Conciertos y cultura</span>
+          <span style="font-size:13px;line-height:1.3;color:#E3D3CA">Entradas antes que nadie en tu ciudad.</span>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    
+      <a href="#" data-cat="familia" class="ben" style="background:#2B1F1B;border-radius:22px;padding:10px;display:flex;align-items:center;gap:14px">
+        <img src="../img/familia.jpg" alt="Familia sonriendo junto al mar" style="width:104px;height:104px;border-radius:16px;object-fit:cover;object-position:40% 50%;flex-shrink:0">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0">
+          <span style="align-self:flex-start;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:8px">2x1</span>
+          <span style="font-family:'Outfit',sans-serif;font-weight:600;font-size:18px;line-height:1.15;color:#fff">Planes en familia</span>
+          <span style="font-size:13px;line-height:1.3;color:#E3D3CA">Salidas 2x1 y controles de pantalla para los tuyos.</span>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    
+  </section>
+
+  <section style="padding:14px 20px 0">
+    <a href="#" style="background:#FFF1E6;border:1px dashed #E2541A;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px">
+      <span style="width:48px;height:48px;border-radius:50%;background:#2B1F1B;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDB44D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S9 8 12 8zM12 8c2-4 6-4 6-1.5S15 8 12 8z"/></svg>
+      </span>
+      <span style="flex:1;display:flex;flex-direction:column;gap:2px">
+        <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:17px">Invita a un amigo, gana un mes gratis</span>
+        <span style="font-size:13px;color:#6B564D">Tu código: <strong style="color:#8E2A3C">VALE-H27</strong></span>
+      </span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C42E4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+</div>
+
+  <nav aria-label="Navegación principal" style="flex-shrink:0;position:relative;z-index:5;background:#fff;border-top:1px solid #EFE3DA;height:84px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px">
+    <a href="#inicio" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a href="#planes" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Planes</a>
+    <a href="#club" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#C42E4C;font-size:12px;font-weight:700;margin-top:-30px">
+      <span style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#F7953A,#C42E4C);border:4px solid #FBF7F3;display:flex;align-items:center;justify-content:center">
+        <svg width="28" height="24" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FFE2BF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4 L34 17 L18 30" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>Club</a>
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Recibo</a>
+    <a href="#ayuda" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"/><path d="M12 17h.01"/></svg>Ayuda</a>
+  </nav>
+</div>
+<div class="screen" id="planes" style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F3;font-family:'DM Sans',sans-serif;color:#3A2A24;display:flex;flex-direction:column;overflow:hidden">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:28px">
+
+  <header style="padding:20px 20px 0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="#inicio" aria-label="Volver al inicio" style="width:44px;height:44px;display:flex;align-items:center">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3A2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </a>
+      <h1 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:600">Planes Horizon</h1>
+    </div>
+    <h2 style="font-family:'Outfit',sans-serif;font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-0.5px">Lo que dice tu plan <span style="background:linear-gradient(100deg,#E2541A,#C42E4C);-webkit-background-clip:text;background-clip:text;color:transparent">es lo que recibes.</span></h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span style="background:#fff;border:1px solid #EFE3DA;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700">Precio total con IGV</span>
+      <span style="background:#fff;border:1px solid #EFE3DA;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700">Sin alzas en el mes 13</span>
+      <span style="background:#fff;border:1px solid #EFE3DA;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700">Satelital incluido</span>
+    </div>
+  </header>
+
+  <section aria-label="Planes" style="padding:18px 20px 0;display:flex;flex-direction:column;gap:12px">
+    
+      <button class="plan" data-name="Horizon Inicial">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            
+            <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px">Horizon Inicial</span>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column">
+            <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;color:#B3283F">S/ 29.90</span>
+            <span style="font-size:12px;color:#6B564D">al mes</span>
+          </div>
+        </div>
+        <span style="font-size:14px;line-height:1.4;color:#5A463E;text-align:left">25 GB en 4G/5G, llamadas y SMS ilimitados, mensajería satelital.</span>
+      </button>
+    
+      <button class="plan sel" data-name="Horizon Esencial">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            
+              <span style="align-self:flex-start;background:#2B1F1B;color:#FDB44D;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0.4px">TU PLAN ACTUAL</span>
+            
+            <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px">Horizon Esencial</span>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column">
+            <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;color:#B3283F">S/ 39.90</span>
+            <span style="font-size:12px;color:#6B564D">al mes</span>
+          </div>
+        </div>
+        <span style="font-size:14px;line-height:1.4;color:#5A463E;text-align:left">40 GB fijos en 4G/5G que no bajan con el tiempo, llamadas y SMS ilimitados, mensajería satelital.</span>
+      </button>
+    
+      <button class="plan" data-name="Horizon Pleno">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            
+              <span style="align-self:flex-start;background:#2B1F1B;color:#FDB44D;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:0.4px">EL MÁS COMPLETO</span>
+            
+            <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px">Horizon Pleno</span>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column">
+            <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;color:#B3283F">S/ 69.90</span>
+            <span style="font-size:12px;color:#6B564D">al mes</span>
+          </div>
+        </div>
+        <span style="font-size:14px;line-height:1.4;color:#5A463E;text-align:left">Datos de alta velocidad sin bolsa (uso justo), 5G, mensajería y datos básicos satelitales, roaming en EE.UU.</span>
+      </button>
+    
+      <button class="plan" data-name="Horizon Familia">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            
+            <span style="font-family:'Outfit',sans-serif;font-weight:700;font-size:20px">Horizon Familia</span>
+          </div>
+          <div style="text-align:right;display:flex;flex-direction:column">
+            <span style="font-family:'Outfit',sans-serif;font-weight:800;font-size:24px;color:#B3283F">S/ 33.90</span>
+            <span style="font-size:12px;color:#6B564D">por línea · 3 a 5 líneas</span>
+          </div>
+        </div>
+        <span style="font-size:14px;line-height:1.4;color:#5A463E;text-align:left">Gigas compartidos, satelital en todas las líneas, controles familiares y horario sin pantalla.</span>
+      </button>
+    
+    <a href="#" style="margin-top:4px;min-height:54px;border-radius:999px;background:linear-gradient(100deg,#E2541A,#C42E4C);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px">Cámbiate a <span id="selName">Horizon Esencial</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </section>
+
+  <section aria-label="Cambio sin desconexión" style="padding:26px 20px 0">
+    <div style="background:#2B1F1B;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:12px;font-weight:700;color:#FDB44D;letter-spacing:0.6px">CAMBIO SIN DESCONEXIÓN</span>
+      <h3 style="font-family:'Outfit',sans-serif;font-size:21px;line-height:1.2;font-weight:700;color:#fff">Trae tu número sin quedarte ni un minuto sin línea</h3>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="width:30px;height:30px;border-radius:50%;background:#FDB44D;color:#2B1F1B;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span>
+        <p style="font-size:14px;line-height:1.4;color:#F1E3DA">Elige tu plan y deja tu número actual.</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="width:30px;height:30px;border-radius:50%;background:#F56B1F;color:#2B1F1B;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span>
+        <p style="font-size:14px;line-height:1.4;color:#F1E3DA">Recibe tu chip en casa en 24 horas o activa tu eSIM al instante.</p>
+      </div>
+      <div style="display:flex;gap:12px;align-items:flex-start">
+        <span style="width:30px;height:30px;border-radius:50%;background:#E8566F;color:#2B1F1B;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span>
+        <p style="font-size:14px;line-height:1.4;color:#F1E3DA">Tu número pasa a Horizon solo cuando tu nueva línea ya está activa.</p>
+      </div>
+    </div>
+  </section>
+
+  <p style="padding:14px 20px 0;font-size:11px;line-height:1.4;color:#6B564D">Precios referenciales. Satelital: celulares compatibles, al aire libre y con vista al cielo; mensajería en todos los planes, datos básicos en Horizon Pleno.</p>
+</div>
+
+  <nav aria-label="Navegación principal" style="flex-shrink:0;position:relative;z-index:5;background:#fff;border-top:1px solid #EFE3DA;height:84px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px">
+    <a href="#inicio" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a href="#planes" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#C42E4C;font-size:12px;font-weight:700">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#FBE3E7" stroke="#C42E4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Planes</a>
+    <a href="#club" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#3A2A24;font-size:12px;font-weight:700;margin-top:-30px">
+      <span style="width:58px;height:58px;border-radius:50%;background:#3A2A24;border:4px solid #FBF7F3;display:flex;align-items:center;justify-content:center">
+        <svg width="28" height="24" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FDB44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4 L34 17 L18 30" fill="none" stroke="#F56B1F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>Club</a>
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Recibo</a>
+    <a href="#ayuda" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"/><path d="M12 17h.01"/></svg>Ayuda</a>
+  </nav>
+</div>
+<div class="screen" id="ayuda" style="width:390px;height:844px;box-sizing:border-box;background:#FBF7F3;font-family:'DM Sans',sans-serif;color:#3A2A24;display:flex;flex-direction:column;overflow:hidden">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:28px">
+
+  <header style="padding:20px 20px 0;display:flex;align-items:center;gap:8px">
+    <a href="#inicio" aria-label="Volver al inicio" style="width:44px;height:44px;display:flex;align-items:center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3A2A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <h1 style="font-family:'Outfit',sans-serif;font-size:22px;font-weight:600">Ayuda</h1>
+  </header>
+
+  <section style="padding:12px 20px 0">
+    <div style="border-radius:22px;padding:20px;background:linear-gradient(115deg,#F7953A 0%,#E2541A 40%,#C42E4C 78%,#9E2430 100%);display:flex;flex-direction:column;gap:10px">
+      <h2 style="font-family:'Outfit',sans-serif;font-size:24px;line-height:1.12;font-weight:700;color:#fff">Lo resolvemos en el primer contacto</h2>
+      <p style="font-size:14px;line-height:1.4;color:#fff">Escríbenos por WhatsApp o visita una tienda Horizon. Sin derivaciones ni esperas largas.</p>
+      <a href="#" style="align-self:flex-start;background:#fff;color:#B3283F;font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;display:flex;align-items:center;gap:8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3283F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Escribir por WhatsApp</a>
+    </div>
+  </section>
+
+  <section aria-label="Temas frecuentes" style="padding:22px 20px 0;display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:700">¿En qué te ayudamos?</h2>
+    <div style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;display:flex;flex-direction:column">
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #F2E8E1;font-size:15px;font-weight:500">Estado de mi portabilidad<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #F2E8E1;font-size:15px;font-weight:500">Activar mi eSIM<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:16px;border-bottom:1px solid #F2E8E1;font-size:15px;font-weight:500">¿Mi celular es compatible con satelital?<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="#" style="display:flex;align-items:center;justify-content:space-between;padding:16px;font-size:15px;font-weight:500">Entender mi recibo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <section aria-label="Dónde tienes cobertura" style="padding:22px 20px 0;display:flex;flex-direction:column;gap:10px">
+    <h2 style="font-family:'Outfit',sans-serif;font-size:20px;font-weight:700">Dónde tienes cobertura</h2>
+    <div style="background:#fff;border:1px solid #EFE3DA;border-radius:18px;padding:6px 16px;display:flex;flex-direction:column">
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2E8E1">
+        <span style="width:12px;height:12px;border-radius:50%;background:#A32424;margin-top:4px;flex-shrink:0"></span>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Red propia 5G + 4G</span><span style="font-size:13px;color:#6B564D">Lima Metropolitana y Callao</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2E8E1">
+        <span style="width:12px;height:12px;border-radius:50%;background:#D63856;margin-top:4px;flex-shrink:0"></span>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Red propia 4G, 5G en zonas céntricas</span><span style="font-size:13px;color:#6B564D">Arequipa, Trujillo, Piura, Cusco, Huancayo e Iquitos</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F2E8E1">
+        <span style="width:12px;height:12px;border-radius:50%;background:#F56B1F;margin-top:4px;flex-shrink:0"></span>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Roaming nacional (red de terceros)</span><span style="font-size:13px;color:#6B564D">Chiclayo, Ica, Tacna, Puno y otras ciudades; centros poblados rurales</span></div>
+      </div>
+      <div style="display:flex;gap:12px;padding:12px 0">
+        <span style="width:12px;height:12px;border-radius:50%;background:#FDB44D;margin-top:4px;flex-shrink:0"></span>
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:15px">Cobertura satelital</span><span style="font-size:13px;color:#6B564D">Carreteras, sierra y selva sin señal terrestre. Celular compatible, al aire libre y con vista al cielo. Hoy: mensajería y datos básicos; voz, próximamente.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+  <nav aria-label="Navegación principal" style="flex-shrink:0;position:relative;z-index:5;background:#fff;border-top:1px solid #EFE3DA;height:84px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:0 6px">
+    <a href="#inicio" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a href="#planes" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Planes</a>
+    <a href="#club" style="display:flex;flex-direction:column;align-items:center;gap:2px;color:#3A2A24;font-size:12px;font-weight:700;margin-top:-30px">
+      <span style="width:58px;height:58px;border-radius:50%;background:#3A2A24;border:4px solid #FBF7F3;display:flex;align-items:center;justify-content:center">
+        <svg width="28" height="24" viewBox="0 0 40 34" aria-hidden="true"><path d="M5 7 L16 17 L5 27" fill="none" stroke="#FDB44D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 4 L34 17 L18 30" fill="none" stroke="#F56B1F" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>Club</a>
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#7A655C;font-size:12px">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7A655C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Recibo</a>
+    <a href="#ayuda" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#C42E4C;font-size:12px;font-weight:700">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#FBE3E7" stroke="#C42E4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7"/><path d="M12 17h.01"/></svg>Ayuda</a>
+  </nav>
+</div>
+
+</div>
+<script>
+function show(){var id=(location.hash||'#inicio').slice(1);var s=document.getElementById(id);if(!s||!s.classList.contains('screen')){id='inicio';s=document.getElementById(id);}
+document.querySelectorAll('.screen').forEach(function(x){x.classList.toggle('on',x===s)});var sc=s.querySelector('.scroll');if(sc)sc.scrollTop=0;}
+window.addEventListener('hashchange',show);show();
+document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+var ad=0,ads=document.querySelectorAll('.ad'),dots=document.querySelectorAll('.dot');
+function setAd(i){ad=i;ads.forEach(function(a,k){a.style.display=k===i?'':'none'});dots.forEach(function(d,k){d.classList.toggle('on',k===i)});}
+dots.forEach(function(d){d.addEventListener('click',function(){setAd(+d.dataset.i)})});setAd(0);setInterval(function(){setAd((ad+1)%3)},5000);
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===c)});
+document.querySelectorAll('.ben').forEach(function(b){b.style.display=(c.dataset.cat==='todos'||b.dataset.cat===c.dataset.cat)?'':'none'})})});
+document.querySelectorAll('.plan').forEach(function(p){p.addEventListener('click',function(){document.querySelectorAll('.plan').forEach(function(x){x.classList.toggle('sel',x===p)});document.getElementById('selName').textContent=p.dataset.name;})});
+</script>
+</body>
+</html>
